@@ -1,0 +1,719 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *, .dark-theme, .dark-theme *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", "Hind Siliguri", "Noto Sans Devanagari", "Noto Sans Arabic", system-ui, sans-serif;
+    background-color: #fafaf9;
+    color: #1c1917;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display-en {
+  font-family: "Outfit", "Hind Siliguri", "Noto Sans Devanagari", "Noto Sans Arabic", system-ui, sans-serif;
+}
+
+.font-serif-editorial {
+  font-family: "Cormorant Garamond", "Noto Serif Bengali", "Noto Sans Devanagari", "Noto Sans Arabic", Georgia, serif;
+}
+
+.font-bengali-classic {
+  font-family: "Tiro Bangla", "Noto Serif Bengali", "Cormorant Garamond", Georgia, serif;
+}
+
+.font-bengali-calligraphy {
+  font-family: "Galada", "Noto Sans Bengali", "Cormorant Garamond", cursive;
+}
+
+.font-condensed {
+  font-family: "Oswald", "Hind Siliguri", "Noto Sans Devanagari", "Noto Sans Arabic", sans-serif;
+}
+
+.font-gatsby {
+  font-family: "Cinzel", "Cormorant Garamond", "Noto Serif Bengali", "Noto Sans Devanagari", Georgia, serif;
+}
+
+.font-playful-round {
+  font-family: "Fredoka", "Outfit", "Hind Siliguri", "Noto Sans Devanagari", "Noto Sans Arabic", sans-serif;
+}
+
+.font-chalk-hand {
+  font-family: "Caveat", "Galada", "Hind Siliguri", "Noto Sans Devanagari", cursive;
+}
+
+.font-comic-pop {
+  font-family: "Bangers", "Oswald", "Hind Siliguri", "Noto Sans Devanagari", sans-serif;
+  letter-spacing: 0.03em;
+}
+
+.font-script-luxe {
+  font-family: "Great Vibes", "Galada", "Cormorant Garamond", "Noto Serif Bengali", cursive;
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.template-card-hover {
+  background-color: #ffffff;
+  border-color: #e7e5e4;
+  color: #1c1917;
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, transform 180ms ease, box-shadow 220ms ease;
+}
+
+.template-card-hover .tpl-muted {
+  color: #78716c;
+  transition: color 220ms ease;
+}
+
+.template-card-hover .tpl-accent {
+  color: #57534e;
+  transition: color 220ms ease;
+}
+
+.template-card-hover:hover,
+.template-card-hover[data-selected="true"] {
+  background-color: var(--tpl-bg);
+  border-color: var(--tpl-accent);
+  color: var(--tpl-text);
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.28);
+}
+
+.template-card-hover:hover {
+  transform: translateY(-2px);
+}
+
+.template-card-hover:hover .tpl-muted,
+.template-card-hover[data-selected="true"] .tpl-muted {
+  color: var(--tpl-muted);
+}
+
+.template-card-hover:hover .tpl-accent,
+.template-card-hover[data-selected="true"] .tpl-accent {
+  color: var(--tpl-accent);
+}
+
+@keyframes poster-balloon-float {
+  0%, 100% {
+    transform: translate3d(0, 4px, 0) rotate(-3.5deg);
+  }
+  33% {
+    transform: translate3d(7px, -22px, 0) rotate(2.5deg);
+  }
+  66% {
+    transform: translate3d(-4px, -12px, 0) rotate(4deg);
+  }
+}
+
+@keyframes poster-balloon-sway {
+  0%, 100% {
+    transform: translate3d(0, -6px, 0) rotate(3.5deg);
+  }
+  50% {
+    transform: translate3d(-8px, 18px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes poster-leaf-sway {
+  0%, 100% {
+    transform: rotate(-2.5deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(3deg) translate3d(4px, -5px, 0);
+  }
+}
+
+@keyframes poster-twinkle {
+  0%, 100% {
+    transform: scale(0.8) rotate(0deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.28) rotate(14deg);
+    opacity: 1;
+  }
+}
+
+@keyframes poster-confetti-drift {
+  0%, 100% {
+    transform: translate3d(0, -8px, 0) rotate(-14deg);
+  }
+  50% {
+    transform: translate3d(7px, 14px, 0) rotate(18deg);
+  }
+}
+
+@keyframes poster-neon-pulse {
+  0%, 100% {
+    opacity: 0.82;
+  }
+  47% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.72;
+  }
+  53% {
+    opacity: 1;
+  }
+}
+
+@keyframes poster-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes poster-glow-breathe {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+
+@keyframes poster-seal-float {
+  0%, 100% {
+    transform: rotate(-5deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(2deg) translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes poster-sticker-bob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.05);
+  }
+}
+
+@keyframes poster-sparkle-rise {
+  0% {
+    transform: translate3d(0, 14px, 0) scale(0.65);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.85;
+  }
+  70% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(6px, -28px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes poster-spotlight-drift {
+  0%, 100% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.05);
+  }
+}
+
+.anim-balloon-a {
+  animation: poster-balloon-float 4.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.anim-balloon-b {
+  animation: poster-balloon-sway 5.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.anim-balloon-c {
+  animation: poster-balloon-float 4.2s ease-in-out infinite reverse;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.anim-leaf-sway {
+  animation: poster-leaf-sway 5.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.anim-twinkle {
+  animation: poster-twinkle 2.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.anim-confetti-a {
+  animation: poster-confetti-drift 3.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.anim-confetti-b {
+  animation: poster-confetti-drift 4.6s ease-in-out infinite reverse;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.anim-neon-pulse {
+  animation: poster-neon-pulse 3.1s ease-in-out infinite;
+}
+
+.anim-spin-slow {
+  animation: poster-spin-slow 42s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.anim-glow-breathe {
+  animation: poster-glow-breathe 4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.anim-seal-float {
+  animation: poster-seal-float 4.2s ease-in-out infinite;
+}
+
+.anim-sticker-bob {
+  animation: poster-sticker-bob 3.6s ease-in-out infinite;
+}
+
+.anim-sparkle-rise {
+  animation: poster-sparkle-rise 4.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.anim-spotlight-drift {
+  animation: poster-spotlight-drift 10s ease-in-out infinite;
+}
+
+@keyframes poster-sheen-sweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  55% {
+    transform: translate3d(220%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes poster-cta-pulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.06);
+    filter: brightness(1.12);
+  }
+}
+
+@keyframes poster-steam-rise {
+  0% {
+    transform: translate3d(0, 12px, 0) scaleX(0.95);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.52;
+  }
+  100% {
+    transform: translate3d(8px, -36px, 0) scaleX(1.12);
+    opacity: 0;
+  }
+}
+
+@keyframes poster-ticker-marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes poster-menu-row-glow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    filter: brightness(1);
+  }
+  50% {
+    transform: translate3d(3px, 0, 0);
+    filter: brightness(1.12);
+  }
+}
+
+@keyframes poster-pin-sway {
+  0%, 100% {
+    transform: rotate(-0.8deg);
+  }
+  50% {
+    transform: rotate(0.8deg);
+  }
+}
+
+.anim-sheen-sweep {
+  animation: poster-sheen-sweep 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.anim-cta-pulse {
+  animation: poster-cta-pulse 2.2s ease-in-out infinite;
+}
+
+.anim-steam-rise {
+  animation: poster-steam-rise 4.2s ease-in-out infinite;
+}
+
+.anim-ticker-marquee {
+  animation: poster-ticker-marquee 20s linear infinite;
+}
+
+.anim-menu-row-glow {
+  animation: poster-menu-row-glow 3.4s ease-in-out infinite;
+}
+
+.anim-pin-sway {
+  animation: poster-pin-sway 5.5s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+@keyframes poster-bunting-sway {
+  0%, 100% {
+    transform: rotate(-1.4deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(1.4deg) translate3d(0, 3px, 0);
+  }
+}
+
+@keyframes poster-bokeh-drift {
+  0%, 100% {
+    transform: translate3d(0, 8px, 0) scale(0.92);
+    opacity: 0.32;
+  }
+  50% {
+    transform: translate3d(10px, -22px, 0) scale(1.16);
+    opacity: 0.72;
+  }
+}
+
+@keyframes poster-polaroid-sway {
+  0%, 100% {
+    transform: rotate(2deg);
+  }
+  50% {
+    transform: rotate(-1deg);
+  }
+}
+
+.anim-bunting-sway {
+  animation: poster-bunting-sway 4.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: top center;
+}
+
+.anim-bokeh-drift {
+  animation: poster-bokeh-drift 6.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.anim-polaroid-sway {
+  animation: poster-polaroid-sway 6s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+@keyframes poster-sonar-ring {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.72;
+  }
+  70% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+@keyframes poster-chevron-slide {
+  0% {
+    transform: translate3d(-18px, 0, 0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(20px, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes poster-tag-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(4deg);
+  }
+}
+
+@keyframes poster-dash-flow {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes poster-promo-beam {
+  0%, 100% {
+    transform: translate3d(-6%, 0, 0) rotate(-14deg) scaleY(1);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(6%, 0, 0) rotate(-10deg) scaleY(1.06);
+    opacity: 0.42;
+  }
+}
+
+@keyframes poster-billboard-scan {
+  0% {
+    transform: translate3d(-40%, 0, 0);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(140%, 0, 0);
+    opacity: 0.2;
+  }
+}
+
+@keyframes poster-deal-shimmer {
+  0% {
+    transform: translate3d(-140%, 0, 0) skewX(-24deg);
+  }
+  45%, 100% {
+    transform: translate3d(260%, 0, 0) skewX(-24deg);
+  }
+}
+
+@keyframes poster-price-pop {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+.anim-sonar-ring {
+  animation: poster-sonar-ring 3s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.anim-chevron-slide {
+  animation: poster-chevron-slide 2.2s ease-in-out infinite;
+}
+
+.anim-tag-float {
+  animation: poster-tag-float 4.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.anim-dash-flow {
+  animation: poster-dash-flow 6s linear infinite;
+}
+
+.anim-promo-beam {
+  animation: poster-promo-beam 7s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.anim-billboard-scan {
+  animation: poster-billboard-scan 3.8s ease-in-out infinite;
+}
+
+.anim-deal-shimmer {
+  animation: poster-deal-shimmer 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.anim-price-pop {
+  animation: poster-price-pop 2.1s ease-in-out infinite;
+}
+
+@keyframes poster-photo-fade {
+  0% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.anim-photo-fade {
+  animation: poster-photo-fade 0.65s ease-out both;
+}
+
+@keyframes poster-headline-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes poster-headline-shimmer {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.24) drop-shadow(0 0 12px rgba(255, 255, 255, 0.25));
+  }
+}
+
+@keyframes poster-headline-glow {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 4px currentColor);
+  }
+  50% {
+    transform: scale(1.018);
+    filter: drop-shadow(0 0 16px currentColor);
+  }
+}
+
+@keyframes poster-headline-reveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes poster-aurora-wave {
+  0%, 100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.08);
+  }
+}
+
+@keyframes poster-card-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.anim-headline-float {
+  animation: poster-headline-float 4.2s ease-in-out infinite;
+}
+
+.anim-headline-shimmer {
+  animation: poster-headline-shimmer 3.2s ease-in-out infinite;
+}
+
+.anim-headline-glow {
+  animation: poster-headline-glow 3s ease-in-out infinite;
+}
+
+.anim-headline-reveal {
+  animation: poster-headline-reveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-aurora-wave {
+  animation: poster-aurora-wave 9s ease-in-out infinite;
+}
+
+.anim-card-float {
+  animation: poster-card-float 5.2s ease-in-out infinite;
+}
+
+.motion-ticker-paused-hover:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-balloon-a,
+  .anim-balloon-b,
+  .anim-balloon-c,
+  .anim-leaf-sway,
+  .anim-twinkle,
+  .anim-confetti-a,
+  .anim-confetti-b,
+  .anim-neon-pulse,
+  .anim-spin-slow,
+  .anim-glow-breathe,
+  .anim-seal-float,
+  .anim-sticker-bob,
+  .anim-sparkle-rise,
+  .anim-spotlight-drift,
+  .anim-sheen-sweep,
+  .anim-cta-pulse,
+  .anim-steam-rise,
+  .anim-ticker-marquee,
+  .anim-menu-row-glow,
+  .anim-pin-sway,
+  .anim-bunting-sway,
+  .anim-bokeh-drift,
+  .anim-polaroid-sway,
+  .anim-sonar-ring,
+  .anim-chevron-slide,
+  .anim-tag-float,
+  .anim-dash-flow,
+  .anim-promo-beam,
+  .anim-billboard-scan,
+  .anim-deal-shimmer,
+  .anim-price-pop,
+  .anim-headline-float,
+  .anim-headline-shimmer,
+  .anim-headline-glow,
+  .anim-headline-reveal,
+  .anim-aurora-wave,
+  .anim-card-float {
+    animation: none !important;
+  }
+}
+
+

@@ -1,0 +1,8 @@
+{
+  "name": "UtsavScreen",
+  "description": "Responsive bilingual Digital Poster Studio & Smart TV Display Platform with HD export, slideshow, countdown fireworks, live QR guest wall, mobile remote control, and digital signage playlist mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
