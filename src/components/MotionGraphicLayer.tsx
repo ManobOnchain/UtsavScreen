@@ -43,7 +43,10 @@ export function MotionGraphicLayer({
     motionPreset === 'board_ticker' ||
     motionPreset === 'shop_flash_sale' ||
     motionPreset === 'kinetic_menu' ||
-    motionPreset === 'promo_pulse';
+    motionPreset === 'promo_pulse' ||
+    motionPreset === 'countdown_live_radar' ||
+    motionPreset === 'stadium_spotlights' ||
+    motionPreset === 'glitch_neon_pulse';
 
   const hasTicker =
     showTickerOverride === 'on'
@@ -72,7 +75,11 @@ export function MotionGraphicLayer({
       motionPreset === 'promo_pulse' ||
       motionPreset === 'shop_flash_sale' ||
       motionPreset === 'ad_billboard' ||
-      motionPreset === 'birthday_gala');
+      motionPreset === 'birthday_gala' ||
+      motionPreset === 'gold_dust_luxury' ||
+      motionPreset === 'real_estate_prism' ||
+      motionPreset === 'luxury_curtain_reveal' ||
+      motionPreset === 'holo_3d_rings');
 
   const tickerTag =
     motionPreset === 'kinetic_menu'
@@ -85,7 +92,13 @@ export function MotionGraphicLayer({
             ? 'SPOTLIGHT'
             : motionPreset === 'birthday_gala'
               ? 'CELEBRATION'
-              : 'LIVE NOTICE';
+              : motionPreset === 'countdown_live_radar'
+                ? 'LIVE ON AIR'
+                : motionPreset === 'stadium_spotlights'
+                  ? 'MATCH DAY'
+                  : motionPreset === 'glitch_neon_pulse'
+                    ? 'LIVE DROP'
+                    : 'LIVE NOTICE';
 
   return (
     <div
@@ -158,12 +171,16 @@ export function MotionGraphicLayer({
         </svg>
       )}
 
-      {/* Top LED Billboard Edge Scan Lightbar for Commercial & Menu Motion Posters */}
+      {/* Top LED Billboard Edge Scan Lightbar for Commercial & Motion Posters */}
       {showEdgeGlow &&
         (motionPreset === 'shop_flash_sale' ||
           motionPreset === 'ad_billboard' ||
           motionPreset === 'kinetic_menu' ||
-          motionPreset === 'promo_pulse') && (
+          motionPreset === 'promo_pulse' ||
+          motionPreset === 'cyber_laser_grid' ||
+          motionPreset === 'glitch_neon_pulse' ||
+          motionPreset === 'countdown_live_radar' ||
+          motionPreset === 'holo_3d_rings') && (
           <div className="absolute inset-x-0 top-0 h-[3px] overflow-hidden opacity-85">
             <div
               className="anim-billboard-scan h-full w-1/2 rounded-full"
@@ -840,6 +857,425 @@ export function MotionGraphicLayer({
             <path d="M1070 726 L1082 734 L1070 742" />
             <path d="M1090 726 L1102 734 L1090 742" opacity="0.7" />
           </g>
+        </svg>
+      )}
+
+      {/* 3D Cyber Laser & Perspective Grid */}
+      {motionPreset === 'cyber_laser_grid' && (
+        <svg className="h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="none">
+          <g stroke={accent} strokeWidth="1.3" opacity="0.28">
+            {[560, 610, 665, 725, 785].map((y) => (
+              <line key={y} x1="0" y1={y} x2="1200" y2={y} />
+            ))}
+            {[-200, 50, 260, 440, 600, 760, 940, 1150, 1400].map((x, idx) => (
+              <line key={idx} x1="600" y1="480" x2={x} y2="800" />
+            ))}
+          </g>
+          <line
+            x1="0"
+            y1="140"
+            x2="1200"
+            y2="140"
+            stroke={accent}
+            strokeWidth="2.4"
+            opacity="0.7"
+            className="anim-laser-sweep"
+          />
+          <rect
+            x="22"
+            y="22"
+            width="1156"
+            height="756"
+            rx="16"
+            fill="none"
+            stroke={accent}
+            strokeWidth="1.8"
+            strokeDasharray="26 12"
+            opacity="0.5"
+            className="anim-dash-flow"
+          />
+        </svg>
+      )}
+
+      {/* 3D Floating Gold Foil & Champagne Dust */}
+      {motionPreset === 'gold_dust_luxury' && (
+        <svg className="h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="none">
+          <defs>
+            <radialGradient id={`gold-orb-${uid}`} cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#FEF08A" stopOpacity="0.85" />
+              <stop offset="55%" stopColor={accent} stopOpacity="0.32" />
+              <stop offset="100%" stopColor={accent} stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          {showParticles &&
+            [
+              [120, 180, 18, 0],
+              [280, 640, 24, 0.7],
+              [440, 120, 16, 1.3],
+              [780, 140, 22, 0.4],
+              [1040, 260, 26, 1.1],
+              [960, 650, 20, 1.8],
+              [160, 510, 14, 0.9],
+              [1090, 510, 18, 0.2],
+            ].map(([gx, gy, gr, gd], i) => (
+              <circle
+                key={`gd-${i}`}
+                cx={gx}
+                cy={gy}
+                r={gr}
+                fill={`url(#gold-orb-${uid})`}
+                className="anim-bokeh-drift"
+                style={{animationDelay: `${gd}s`}}
+              />
+            ))}
+          {showParticles &&
+            [
+              [180, 280, 0.2],
+              [1010, 210, 0.8],
+              [220, 660, 1.4],
+              [980, 620, 0.5],
+              [600, 100, 1.1],
+            ].map(([sx, sy, d], idx) => (
+              <path
+                key={`gst-${idx}`}
+                className="anim-sparkle-rise"
+                style={{animationDelay: `${d}s`}}
+                d={`M${sx} ${Number(sy) - 9} L${Number(sx) + 2.5} ${Number(sy) - 2.5} L${Number(sx) + 9} ${sy} L${Number(sx) + 2.5} ${Number(sy) + 2.5} L${sx} ${Number(sy) + 9} L${Number(sx) - 2.5} ${Number(sy) + 2.5} L${Number(sx) - 9} ${sy} L${Number(sx) - 2.5} ${Number(sy) - 2.5} Z`}
+                fill="#FEF08A"
+              />
+            ))}
+        </svg>
+      )}
+
+      {/* Floating Rose Petals & Romantic Bokeh */}
+      {motionPreset === 'rose_petal_romance' && (
+        <svg className="h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="none">
+          {[
+            [110, 130, 0, '#FB7185'],
+            [240, 80, 1.2, accent],
+            [940, 110, 0.5, '#F472B6'],
+            [1090, 170, 1.7, accent],
+            [150, 540, 0.9, '#FDA4AF'],
+            [1030, 560, 2.1, '#FB7185'],
+            [520, 60, 1.5, accent],
+            [720, 90, 0.3, '#F472B6'],
+          ].map(([px, py, pd, pcol], idx) => (
+            <path
+              key={`pet-${idx}`}
+              d={`M${px} ${py} C${Number(px) + 18} ${Number(py) - 10}, ${Number(px) + 22} ${Number(py) + 14}, ${px} ${Number(py) + 22} C${Number(px) - 12} ${Number(py) + 14}, ${Number(px) - 10} ${Number(py) - 4}, ${px} ${py} Z`}
+              fill={String(pcol)}
+              opacity="0.62"
+              className="anim-petal-fall"
+              style={{animationDelay: `${pd}s`}}
+            />
+          ))}
+        </svg>
+      )}
+
+      {/* 3D Orbiting Hologram Rings */}
+      {motionPreset === 'holo_3d_rings' && (
+        <svg className="h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="none" fill="none">
+          <g className="anim-spin-slow" opacity="0.48">
+            <ellipse cx="600" cy="400" rx="460" ry="155" stroke={accent} strokeWidth="2" transform="rotate(-16 600 400)" />
+            <ellipse cx="600" cy="400" rx="420" ry="135" stroke={accent} strokeWidth="1.4" strokeDasharray="10 10" transform="rotate(18 600 400)" />
+          </g>
+          <circle cx="600" cy="400" r="290" stroke={accent} strokeWidth="1.5" strokeDasharray="6 14" opacity="0.35" className="anim-glow-breathe" />
+          <g className="anim-tag-float" opacity="0.72">
+            <polygon points="1080,150 1110,170 1110,205 1080,225 1050,205 1050,170" stroke={accent} strokeWidth="2.2" />
+            <polygon points="120,560 148,578 148,612 120,630 92,612 92,578" stroke={accent} strokeWidth="2" />
+          </g>
+        </svg>
+      )}
+
+      {/* Arena Dual Spotlights & Crowd Flash */}
+      {motionPreset === 'stadium_spotlights' && (
+        <svg className="h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="none">
+          <polygon points="80,0 260,0 640,800 220,800" fill={accent} opacity="0.14" className="anim-promo-beam" />
+          <polygon
+            points="940,0 1120,0 980,800 560,800"
+            fill={accent}
+            opacity="0.14"
+            className="anim-promo-beam"
+            style={{animationDelay: '2.2s'}}
+          />
+          {showParticles &&
+            [
+              [140, 620, 0],
+              [260, 680, 0.7],
+              [420, 640, 1.3],
+              [790, 660, 0.4],
+              [960, 630, 1.1],
+              [1080, 690, 1.7],
+            ].map(([fx, fy, fd], i) => (
+              <circle
+                key={`cf-${i}`}
+                cx={fx}
+                cy={fy}
+                r="5"
+                fill="#FFFFFF"
+                className="anim-twinkle"
+                style={{animationDelay: `${fd}s`}}
+              />
+            ))}
+        </svg>
+      )}
+
+      {/* Hanging Crescent Lanterns & Festive Sparkles */}
+      {motionPreset === 'festive_lantern_glow' && (
+        <svg className="h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="none">
+          {[
+            [95, 165, 0],
+            [195, 115, 0.5],
+            [1005, 115, 0.8],
+            [1105, 165, 0.2],
+          ].map(([lx, ly, ld], idx) => (
+            <g key={`lan-${idx}`} className="anim-pin-sway" style={{animationDelay: `${ld}s`}}>
+              <line x1={lx} y1="0" x2={lx} y2={ly} stroke={accent} strokeWidth="1.8" opacity="0.7" />
+              <polygon
+                points={`${Number(lx) - 16},${ly} ${Number(lx) + 16},${ly} ${Number(lx) + 22},${Number(ly) + 34} ${lx},${Number(ly) + 52} ${Number(lx) - 22},${Number(ly) + 34}`}
+                fill={accent}
+                opacity="0.82"
+              />
+              <circle cx={lx} cy={Number(ly) + 28} r="7" fill="#FEF9C3" className="anim-twinkle" />
+            </g>
+          ))}
+        </svg>
+      )}
+
+      {/* Continuous Ribbon & Confetti Streamers */}
+      {motionPreset === 'confetti_carnival_stream' && (
+        <svg className="h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="none">
+          {[
+            [90, 160, '#F472B6', 'anim-confetti-a', 0],
+            [170, 320, '#38BDF8', 'anim-confetti-b', 0.4],
+            [110, 560, accent, 'anim-confetti-a', 0.9],
+            [1090, 180, '#FACC15', 'anim-confetti-b', 0.2],
+            [1040, 390, '#A78BFA', 'anim-confetti-a', 0.7],
+            [1110, 590, '#34D399', 'anim-confetti-b', 1.2],
+            [280, 110, '#FB7185', 'anim-confetti-b', 0.6],
+            [920, 100, '#38BDF8', 'anim-confetti-a', 1.1],
+          ].map(([cx, cy, ccol, anim, d], i) => (
+            <g key={`cs-${i}`} className={String(anim)} style={{animationDelay: `${d}s`}}>
+              <rect x={cx} y={cy} width="16" height="8" rx="2" fill={String(ccol)} opacity="0.82" />
+              <path
+                d={`M${Number(cx) + 24} ${Number(cy) + 20} Q${Number(cx) + 36} ${Number(cy) + 34} ${Number(cx) + 24} ${Number(cy) + 48}`}
+                fill="none"
+                stroke={String(ccol)}
+                strokeWidth="3"
+                strokeLinecap="round"
+                opacity="0.72"
+              />
+            </g>
+          ))}
+        </svg>
+      )}
+
+      {/* Tech Glitch & Scanline Overdrive */}
+      {motionPreset === 'glitch_neon_pulse' && (
+        <svg className="h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="none">
+          {[120, 260, 440, 610, 710].map((gy, idx) => (
+            <rect
+              key={`gl-${idx}`}
+              x={idx % 2 === 0 ? 18 : 840}
+              y={gy}
+              width={idx % 2 === 0 ? 320 : 340}
+              height="3"
+              fill={idx % 2 === 0 ? accent : '#22D3EE'}
+              opacity="0.52"
+              className="anim-chevron-slide"
+              style={{animationDelay: `${idx * 0.45}s`}}
+            />
+          ))}
+          <rect
+            x="16"
+            y="16"
+            width="1168"
+            height="768"
+            fill="none"
+            stroke={accent}
+            strokeWidth="2.5"
+            strokeDasharray="14 28"
+            opacity="0.62"
+            className="anim-dash-flow"
+          />
+        </svg>
+      )}
+
+      {/* VIP Velvet Spotlight & Crown Rays */}
+      {motionPreset === 'luxury_curtain_reveal' && (
+        <svg className="h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="none">
+          <path d="M0 0 H1200 V70 Q900 20 600 72 Q300 20 0 70 Z" fill={accent} opacity="0.16" />
+          <polygon points="350,0 850,0 1050,800 150,800" fill={accent} opacity="0.08" className="anim-glow-breathe" />
+          <circle cx="600" cy="400" r="350" fill="none" stroke={accent} strokeWidth="1.4" opacity="0.36" className="anim-glow-breathe" />
+        </svg>
+      )}
+
+      {/* Swiss Typographic Motion Grid */}
+      {motionPreset === 'minimal_swiss_kinetic' && (
+        <svg className="h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="none" fill="none">
+          <line x1="36" y1="74" x2="1164" y2="74" stroke={accent} strokeWidth="1.2" opacity="0.35" />
+          <line x1="36" y1="726" x2="1164" y2="726" stroke={accent} strokeWidth="1.2" opacity="0.35" />
+          <g stroke={accent} strokeWidth="2" opacity="0.7" className="anim-chevron-slide">
+            <line x1="60" y1="54" x2="96" y2="54" />
+            <circle cx="110" cy="54" r="3.5" fill={accent} />
+          </g>
+          <circle cx="1120" cy="54" r="14" stroke={accent} strokeWidth="1.6" strokeDasharray="4 4" className="anim-spin-slow" />
+        </svg>
+      )}
+
+      {/* Animated Multi-Layer Ocean & Sunset Waves */}
+      {motionPreset === 'sunset_horizon_wave' && (
+        <svg className="h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="none">
+          <circle cx="980" cy="180" r="95" fill={accent} opacity="0.18" className="anim-glow-breathe" />
+          <path
+            d="M-60 660 Q 240 590 560 660 T 1260 640 L 1260 820 L -60 820 Z"
+            fill={accent}
+            opacity="0.14"
+            className="anim-wave-slide"
+          />
+          <path
+            d="M-60 705 Q 300 645 640 710 T 1260 685 L 1260 820 L -60 820 Z"
+            fill={accent}
+            opacity="0.2"
+            className="anim-wave-slide"
+            style={{animationDelay: '1.8s'}}
+          />
+        </svg>
+      )}
+
+      {/* Tropical Breeze Leaves & Sunbeams */}
+      {motionPreset === 'emerald_nature_leaves' && (
+        <svg className="h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="none">
+          <g className="anim-leaf-sway" opacity="0.32" fill={accent}>
+            <ellipse cx="46" cy="140" rx="70" ry="22" transform="rotate(28 46 140)" />
+            <ellipse cx="75" cy="195" rx="64" ry="18" transform="rotate(14 75 195)" />
+            <ellipse cx="1154" cy="150" rx="70" ry="22" transform="rotate(-28 1154 150)" />
+            <ellipse cx="1125" cy="205" rx="64" ry="18" transform="rotate(-14 1125 205)" />
+          </g>
+          <polygon points="780,0 1040,0 740,800 440,800" fill={accent} opacity="0.08" className="anim-promo-beam" />
+        </svg>
+      )}
+
+      {/* 3D Deep Space Nebula & Shooting Stars */}
+      {motionPreset === 'cosmic_starfield_3d' && (
+        <svg className="h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="none">
+          {[
+            [110, 120, 0],
+            [260, 240, 0.7],
+            [420, 90, 1.3],
+            [780, 110, 0.4],
+            [980, 210, 1.1],
+            [1090, 390, 1.6],
+            [140, 620, 0.8],
+            [1040, 640, 1.9],
+            [620, 710, 0.5],
+          ].map(([sx, sy, sd], i) => (
+            <circle
+              key={`csf-${i}`}
+              cx={sx}
+              cy={sy}
+              r={i % 2 === 0 ? 3.5 : 2.2}
+              fill={i % 3 === 0 ? '#FFFFFF' : accent}
+              className="anim-twinkle"
+              style={{animationDelay: `${sd}s`}}
+            />
+          ))}
+          <line x1="120" y1="80" x2="260" y2="145" stroke={accent} strokeWidth="2.5" strokeLinecap="round" opacity="0.65" className="anim-sheen-sweep" />
+        </svg>
+      )}
+
+      {/* Clean Clinical Bio-Wave & Care Glow */}
+      {motionPreset === 'medical_pulse_clean' && (
+        <svg className="h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="none" fill="none">
+          <path
+            d="M0 715 H360 L390 670 L425 745 L460 645 L495 730 L525 715 H1200"
+            stroke={accent}
+            strokeWidth="2.2"
+            opacity="0.38"
+            strokeDasharray="16 10"
+            className="anim-dash-flow"
+          />
+          <circle cx="1095" cy="125" r="78" stroke={accent} strokeWidth="1.6" className="anim-sonar-ring" />
+        </svg>
+      )}
+
+      {/* Architectural Glass Shimmer & Measure Lines */}
+      {motionPreset === 'real_estate_prism' && (
+        <svg className="h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="none" fill="none">
+          <polygon points="0,0 440,0 160,800 0,800" fill={accent} opacity="0.08" className="anim-sheen-sweep" />
+          <rect x="28" y="28" width="1144" height="744" stroke={accent} strokeWidth="1.5" opacity="0.45" />
+          <path d="M52 72 H180 M52 72 V140 M1148 728 H1020 M1148 728 V660" stroke={accent} strokeWidth="2.2" opacity="0.65" />
+        </svg>
+      )}
+
+      {/* Winter Snowfall & Frost Crystals */}
+      {motionPreset === 'winter_frost_snow' && (
+        <svg className="h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="none">
+          {[
+            [110, 120, 6, 0],
+            [260, 210, 4.5, 1.1],
+            [430, 90, 5, 0.5],
+            [740, 140, 6, 1.7],
+            [920, 100, 4.5, 0.8],
+            [1090, 230, 5.5, 1.4],
+            [160, 520, 5, 0.3],
+            [1040, 560, 6, 1.9],
+          ].map(([nx, ny, nr, nd], i) => (
+            <circle
+              key={`sn-${i}`}
+              cx={nx}
+              cy={ny}
+              r={nr}
+              fill="#FFFFFF"
+              opacity="0.78"
+              className="anim-snow-drift"
+              style={{animationDelay: `${nd}s`}}
+            />
+          ))}
+        </svg>
+      )}
+
+      {/* Broadcast LIVE On-Air Pulse & Audio Bars */}
+      {motionPreset === 'countdown_live_radar' && (
+        <svg className="h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="none" fill="none">
+          <circle cx="1095" cy="110" r="64" stroke={accent} strokeWidth="2.2" className="anim-sonar-ring" />
+          <circle cx="1095" cy="110" r="96" stroke={accent} strokeWidth="1.4" className="anim-sonar-ring" style={{animationDelay: '1s'}} />
+          <g fill={accent} opacity="0.72">
+            {[0, 1, 2, 3, 4, 5].map((bi) => (
+              <rect
+                key={bi}
+                x={44 + bi * 12}
+                y={695}
+                width="7"
+                height="44"
+                rx="3"
+                className="anim-eq-pulse"
+                style={{animationDelay: `${bi * 0.18}s`}}
+              />
+            ))}
+          </g>
+        </svg>
+      )}
+
+      {/* Ceremonial Golden Laurels & Award Star Trails */}
+      {motionPreset === 'ribbon_award_crest' && (
+        <svg className="h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="none" fill="none">
+          <circle cx="600" cy="400" r="350" stroke={accent} strokeWidth="1.5" strokeDasharray="12 12" opacity="0.4" className="anim-spin-slow" />
+          {showParticles &&
+            [
+              [140, 200, 0],
+              [1060, 200, 0.6],
+              [140, 600, 1.2],
+              [1060, 600, 0.3],
+            ].map(([ax, ay, ad], i) => (
+              <path
+                key={`aw-${i}`}
+                d={`M${ax} ${Number(ay) - 10} L${Number(ax) + 3} ${Number(ay) - 3} L${Number(ax) + 10} ${ay} L${Number(ax) + 3} ${Number(ay) + 3} L${ax} ${Number(ay) + 10} L${Number(ax) - 3} ${Number(ay) + 3} L${Number(ax) - 10} ${ay} L${Number(ax) - 3} ${Number(ay) - 3} Z`}
+                fill={accent}
+                className="anim-twinkle"
+                style={{animationDelay: `${ad}s`}}
+              />
+            ))}
         </svg>
       )}
 

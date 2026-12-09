@@ -369,6 +369,72 @@ export function PosterOrnaments({
         </svg>
       )}
 
+      {/* 3D Perspective Stage Ornaments */}
+      {designStyle === 'perspective_3d_stage' && (
+        <svg
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          viewBox="0 0 1200 800"
+          preserveAspectRatio="none"
+          fill="none"
+          aria-hidden="true"
+        >
+          <ellipse cx="600" cy="705" rx="440" ry="62" fill={accent} opacity="0.12" />
+          <ellipse cx="600" cy="705" rx="340" ry="42" stroke={accent} strokeWidth="1.5" opacity="0.4" />
+          <circle cx="960" cy="180" r="140" stroke={accent} strokeWidth="1.4" strokeDasharray="8 10" opacity="0.3" className="anim-spin-slow" />
+        </svg>
+      )}
+
+      {/* Isometric 3D Stacked Backplates */}
+      {designStyle === 'isometric_layered_cards' && (
+        <svg
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          viewBox="0 0 1200 800"
+          preserveAspectRatio="none"
+          fill="none"
+          aria-hidden="true"
+        >
+          <rect x="74" y="64" width="1080" height="690" rx="28" stroke={accent} strokeWidth="1.6" opacity="0.28" />
+          <rect x="46" y="42" width="1080" height="690" rx="28" stroke={accent} strokeWidth="1.2" opacity="0.18" />
+        </svg>
+      )}
+
+      {/* Swiss Kinetic Typography Rules */}
+      {designStyle === 'kinetic_typography_poster' && (
+        <svg
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          viewBox="0 0 1200 800"
+          preserveAspectRatio="none"
+          fill="none"
+          aria-hidden="true"
+        >
+          <line x1="0" y1="92" x2="1200" y2="92" stroke={accent} strokeWidth="2.4" opacity="0.65" />
+          <line x1="48" y1="0" x2="48" y2="800" stroke={accent} strokeWidth="1.4" opacity="0.3" />
+          <rect x="1120" y="20" width="52" height="52" fill={accent} opacity="0.85" />
+        </svg>
+      )}
+
+      {/* Minimal Gallery Museum Mat Board */}
+      {designStyle === 'minimal_gallery_museum' && (
+        <div
+          className="pointer-events-none absolute inset-6 sm:inset-10 rounded-sm border-2 opacity-60"
+          style={{borderColor: border}}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* High-Impact Split Billboard Ad Block */}
+      {designStyle === 'billboard_split_screen' && (
+        <svg
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          viewBox="0 0 1200 800"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <polygon points="0,0 560,0 440,800 0,800" fill={accent} opacity="0.18" />
+          <line x1="560" y1="0" x2="440" y2="800" stroke={accent} strokeWidth="3" opacity="0.7" />
+        </svg>
+      )}
+
       {/* Campaign / Award / Certificate Top Sash */}
       {isRibbonBanner &&
         designStyle !== 'swiss_diagonal_bold' &&

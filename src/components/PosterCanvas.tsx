@@ -151,6 +151,7 @@ export const PosterCanvas = forwardRef<HTMLDivElement, PosterCanvasProps>(functi
       designStyle === 'gala_spotlight_frame' ||
       designStyle === 'luxury_kinetic_card' ||
       designStyle === 'cinema_curtain_gala' ||
+      designStyle === 'minimal_gallery_museum' ||
       effectiveVertical ||
       config.category === 'anniversary' ||
       config.category === 'festival' ||
@@ -1182,7 +1183,7 @@ export const PosterCanvas = forwardRef<HTMLDivElement, PosterCanvasProps>(functi
         }
       />
 
-      {/* Switch Between All 15 Distinct Professional & Animated Poster Architectures */}
+      {/* Switch Between All 20 Distinct Professional, 3D & Animated Poster Architectures */}
       {designStyle === 'pinboard_bulletin' ? (
         renderPinboardLayout()
       ) : designStyle === 'split_sidebar_poster' ? (
@@ -1192,17 +1193,23 @@ export const PosterCanvas = forwardRef<HTMLDivElement, PosterCanvasProps>(functi
       ) : designStyle === 'magazine_cover_bleed' ? (
         renderMagazineBleedLayout()
       ) : (
-        /* Editorial, Royal Arch, Swiss Diagonal, Bauhaus, Gala Spotlight, or Dynamic Animated Stages */
+        /* Editorial, 3D Perspective, Isometric, Minimal Museum, Dynamic Animated Stages */
         <div
           className={`relative z-10 flex h-full flex-col justify-between ${
             tvMode
               ? 'p-7 sm:p-12 lg:p-16'
               : isWideBanner
                 ? 'p-5 sm:p-7'
-                : isTallStandee
-                  ? 'p-6 sm:p-8'
-                  : 'p-6 sm:p-9'
-          } ${designStyle === 'bauhaus_modular' ? 'ps-8 sm:ps-11' : ''} ${
+                : designStyle === 'minimal_gallery_museum'
+                  ? 'p-8 sm:p-12'
+                  : isTallStandee
+                    ? 'p-6 sm:p-8'
+                    : 'p-6 sm:p-9'
+          } ${
+            designStyle === 'bauhaus_modular' || designStyle === 'kinetic_typography_poster'
+              ? 'ps-8 sm:ps-12'
+              : ''
+          } ${
             hasBottomTicker
               ? config.motionTickerStyle === 'static_wrap'
                 ? 'pb-14 sm:pb-16'
@@ -1218,31 +1225,41 @@ export const PosterCanvas = forwardRef<HTMLDivElement, PosterCanvasProps>(functi
                   className={`inline-flex items-center gap-2 max-w-full ${
                     designStyle === 'swiss_diagonal_bold' ||
                     designStyle === 'bauhaus_modular' ||
-                    designStyle === 'dynamic_billboard_pro'
+                    designStyle === 'dynamic_billboard_pro' ||
+                    designStyle === 'kinetic_typography_poster' ||
+                    designStyle === 'billboard_split_screen'
                       ? 'rounded-sm px-2.5 py-1'
                       : designStyle === 'aurora_glass_wave' ||
                           designStyle === 'neon_cyber_stage' ||
                           designStyle === 'prism_spectrum_motion' ||
-                          designStyle === 'cinema_curtain_gala'
+                          designStyle === 'cinema_curtain_gala' ||
+                          designStyle === 'perspective_3d_stage' ||
+                          designStyle === 'isometric_layered_cards'
                         ? 'rounded-full border px-3 py-1 backdrop-blur-md'
                         : ''
                   }`}
                   style={
                     designStyle === 'swiss_diagonal_bold' ||
                     designStyle === 'bauhaus_modular' ||
-                    designStyle === 'dynamic_billboard_pro'
+                    designStyle === 'dynamic_billboard_pro' ||
+                    designStyle === 'kinetic_typography_poster' ||
+                    designStyle === 'billboard_split_screen'
                       ? {backgroundColor: accent, color: theme.accentText}
                       : designStyle === 'aurora_glass_wave' ||
                           designStyle === 'neon_cyber_stage' ||
                           designStyle === 'prism_spectrum_motion' ||
-                          designStyle === 'cinema_curtain_gala'
+                          designStyle === 'cinema_curtain_gala' ||
+                          designStyle === 'perspective_3d_stage' ||
+                          designStyle === 'isometric_layered_cards'
                         ? {backgroundColor: `${theme.surface}CC`, borderColor: accent}
                         : undefined
                   }
                 >
                   {designStyle !== 'swiss_diagonal_bold' &&
                     designStyle !== 'bauhaus_modular' &&
-                    designStyle !== 'dynamic_billboard_pro' && (
+                    designStyle !== 'dynamic_billboard_pro' &&
+                    designStyle !== 'kinetic_typography_poster' &&
+                    designStyle !== 'billboard_split_screen' && (
                       <span className="h-px w-5 sm:w-7 shrink-0" style={{backgroundColor: accent}} />
                     )}
                   <span
@@ -1250,7 +1267,9 @@ export const PosterCanvas = forwardRef<HTMLDivElement, PosterCanvasProps>(functi
                     style={
                       designStyle === 'swiss_diagonal_bold' ||
                       designStyle === 'bauhaus_modular' ||
-                      designStyle === 'dynamic_billboard_pro'
+                      designStyle === 'dynamic_billboard_pro' ||
+                      designStyle === 'kinetic_typography_poster' ||
+                      designStyle === 'billboard_split_screen'
                         ? undefined
                         : {color: accent}
                     }
@@ -1259,7 +1278,9 @@ export const PosterCanvas = forwardRef<HTMLDivElement, PosterCanvasProps>(functi
                   </span>
                   {designStyle !== 'swiss_diagonal_bold' &&
                     designStyle !== 'bauhaus_modular' &&
-                    designStyle !== 'dynamic_billboard_pro' && (
+                    designStyle !== 'dynamic_billboard_pro' &&
+                    designStyle !== 'kinetic_typography_poster' &&
+                    designStyle !== 'billboard_split_screen' && (
                       <span className="h-px w-5 sm:w-7 shrink-0" style={{backgroundColor: accent}} />
                     )}
                 </div>
@@ -1310,9 +1331,13 @@ export const PosterCanvas = forwardRef<HTMLDivElement, PosterCanvasProps>(functi
                   ? 'rounded-3xl border p-5 sm:p-7 backdrop-blur-md shadow-2xl'
                   : designStyle === 'luxury_kinetic_card' || designStyle === 'cinema_curtain_gala'
                     ? 'anim-card-float rounded-3xl border-2 p-5 sm:p-7 backdrop-blur-md shadow-[0_24px_48px_-14px_rgba(0,0,0,0.45)]'
-                    : designStyle === 'neon_cyber_stage'
-                      ? 'rounded-2xl border p-4 sm:p-6 backdrop-blur-sm shadow-[0_0_32px_rgba(0,0,0,0.35)]'
-                      : ''
+                    : designStyle === 'perspective_3d_stage'
+                      ? 'anim-3d-float rounded-3xl border-2 p-5 sm:p-7 backdrop-blur-md shadow-[0_28px_60px_-14px_rgba(0,0,0,0.62)]'
+                      : designStyle === 'isometric_layered_cards'
+                        ? 'rounded-2xl border-2 p-5 sm:p-7 shadow-[10px_10px_0px_rgba(0,0,0,0.32)]'
+                        : designStyle === 'neon_cyber_stage'
+                          ? 'rounded-2xl border p-4 sm:p-6 backdrop-blur-sm shadow-[0_0_32px_rgba(0,0,0,0.35)]'
+                          : ''
               } ${
                 isCenteredPoster || isBackdropPhoto
                   ? 'grid-cols-1 justify-items-center text-center'
@@ -1325,11 +1350,16 @@ export const PosterCanvas = forwardRef<HTMLDivElement, PosterCanvasProps>(functi
                 designStyle === 'luxury_kinetic_card' ||
                 designStyle === 'neon_cyber_stage' ||
                 designStyle === 'prism_spectrum_motion' ||
-                designStyle === 'cinema_curtain_gala'
+                designStyle === 'cinema_curtain_gala' ||
+                designStyle === 'perspective_3d_stage' ||
+                designStyle === 'isometric_layered_cards'
                   ? {
-                      backgroundColor: `${theme.surface}B8`,
+                      backgroundColor: `${theme.surface}C2`,
                       borderColor:
-                        designStyle === 'neon_cyber_stage' || designStyle === 'prism_spectrum_motion'
+                        designStyle === 'neon_cyber_stage' ||
+                        designStyle === 'prism_spectrum_motion' ||
+                        designStyle === 'perspective_3d_stage' ||
+                        designStyle === 'isometric_layered_cards'
                           ? accent
                           : theme.border,
                     }

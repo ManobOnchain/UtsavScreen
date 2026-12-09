@@ -77,6 +77,7 @@ import type {
   PlaylistTransitionSpeed,
   PosterCategory,
   PosterConfig,
+  TemplateRenderMode,
   ThemeId,
 } from './types';
 import {startBuiltinMusic, stopBuiltinMusic} from './utils/audioEngine';
@@ -279,6 +280,7 @@ export default function App() {
   const [workspaceView, setWorkspaceView] = useState<WorkspaceView>('purpose');
   const [editorTemplateSwitcherOpen, setEditorTemplateSwitcherOpen] = useState(false);
   const [categoryFilter, setCategoryFilter] = useState<'all' | PosterCategory>('all');
+  const [renderModeFilter, setRenderModeFilter] = useState<TemplateRenderMode>('all');
   const [templateQuery, setTemplateQuery] = useState('');
   const [config, setConfig] = useState<PosterConfig>(() => loadSavedConfig());
   const [playlist, setPlaylist] = useState<PlaylistSlide[]>(() => loadSavedPlaylist());
@@ -500,8 +502,9 @@ export default function App() {
   const toggleStageFullscreen = async () => {
     if (!isStageFullscreen) {
       setIsStageFullscreen(true);
-      setStageCleanLock(false);
-      setStageControlsVisible(true);
+      setStageCleanLock(true);
+      setStageControlsVisible(false);
+      setStageThemeDrawerOpen(false);
       try {
         await stageContainerRef.current?.requestFullscreen();
       } catch {
@@ -511,6 +514,7 @@ export default function App() {
       setIsStageFullscreen(false);
       setStageThemeDrawerOpen(false);
       setStageCleanLock(false);
+      setStageControlsVisible(true);
       if (document.fullscreenElement) {
         document.exitFullscreen().catch(() => {});
       }
@@ -552,11 +556,38 @@ export default function App() {
     }
   };
 
+  const classifyTemplateMode = useCallback(
+    (tpl: (typeof POSTER_TEMPLATES)[number]): Exclude<TemplateRenderMode, 'all'> => {
+      const ds = tpl.shared.designStyle || THEMES[tpl.shared.themeId]?.defaultDesign;
+      const motion = tpl.shared.motionPreset || 'none';
+      if (
+        ds === 'perspective_3d_stage' ||
+        ds === 'isometric_layered_cards' ||
+        ds === 'luxury_kinetic_card' ||
+        motion === 'holo_3d_rings' ||
+        motion === 'cosmic_starfield_3d'
+      ) {
+        return '3d';
+      }
+      const isDynamicDs = DESIGN_STYLES.find((d) => d.id === ds)?.isDynamic;
+      if ((motion && motion !== 'none') || isDynamicDs) {
+        return 'motion';
+      }
+      return 'static';
+    },
+    [],
+  );
+
   const handleShuffleTemplate = (openEditor = false) => {
-    const basePool =
+    const byCat =
       categoryFilter === 'all'
         ? POSTER_TEMPLATES
         : POSTER_TEMPLATES.filter((tpl) => tpl.category === categoryFilter);
+    const byMode =
+      renderModeFilter === 'all'
+        ? byCat
+        : byCat.filter((tpl) => classifyTemplateMode(tpl) === renderModeFilter);
+    const basePool = byMode.length > 0 ? byMode : byCat;
     const pool = basePool.length > 1 ? basePool.filter((t) => t.id !== config.templateId) : basePool;
     const pick = pool[Math.floor(Math.random() * pool.length)] || POSTER_TEMPLATES[0];
     if (!pick) return;
@@ -650,13 +681,17 @@ export default function App() {
       categoryFilter === 'all'
         ? POSTER_TEMPLATES
         : POSTER_TEMPLATES.filter((tpl) => tpl.category === categoryFilter);
+    const byMode =
+      renderModeFilter === 'all'
+        ? byCategory
+        : byCategory.filter((tpl) => classifyTemplateMode(tpl) === renderModeFilter);
     const q = templateQuery.trim().toLowerCase();
-    if (!q) return byCategory;
-    return byCategory.filter((tpl) => {
+    if (!q) return byMode;
+    return byMode.filter((tpl) => {
       const hay = `${tpl.nameEn} ${tpl.nameBn} ${tpl.previewTagEn} ${tpl.previewTagBn} ${tpl.category}`.toLowerCase();
       return hay.includes(q);
     });
-  }, [categoryFilter, templateQuery]);
+  }, [categoryFilter, renderModeFilter, templateQuery, classifyTemplateMode]);
 
   if (displayModeOpen) {
     return (
@@ -790,6 +825,41 @@ export default function App() {
             </>
           )}
 
+          {designStyle === 'perspective_3d_stage' && (
+            <div
+              className="pointer-events-none absolute inset-x-3 bottom-2 h-8 rounded-lg border opacity-55"
+              style={{
+                backgroundColor: theme.surface,
+                borderColor: theme.accent,
+                boxShadow: `0 6px 14px -4px ${theme.accent}66`,
+              }}
+            />
+          )}
+          {designStyle === 'isometric_layered_cards' && (
+            <div
+              className="pointer-events-none absolute right-2.5 top-2.5 h-10 w-16 rounded-md border opacity-55 -rotate-6"
+              style={{backgroundColor: theme.surface, borderColor: theme.accent}}
+            />
+          )}
+          {designStyle === 'kinetic_typography_poster' && (
+            <div
+              className="pointer-events-none absolute inset-x-2 top-5 h-px opacity-50"
+              style={{backgroundColor: theme.accent}}
+            />
+          )}
+          {designStyle === 'minimal_gallery_museum' && (
+            <div
+              className="pointer-events-none absolute inset-2 border opacity-45"
+              style={{borderColor: theme.text}}
+            />
+          )}
+          {designStyle === 'billboard_split_screen' && (
+            <div
+              className="pointer-events-none absolute inset-y-0 right-0 w-[38%] opacity-25"
+              style={{backgroundColor: theme.accent}}
+            />
+          )}
+
           <div className="relative z-10 flex items-center justify-between gap-1.5">
             <span className="h-1 w-6 rounded-full" style={{backgroundColor: theme.accent}} />
             {(uiLang === 'bn' ? tpl.bn.offerBadge : tpl.en.offerBadge) && (
@@ -819,7 +889,13 @@ export default function App() {
           <div className="flex items-center justify-between gap-2 text-[11px]">
             <span className="tpl-accent font-semibold break-words leading-snug">
               {t.categories[tpl.category]}
-              {isIllustrated ? ' · Art' : ''}
+              {classifyTemplateMode(tpl) === '3d'
+                ? ' · 3D'
+                : classifyTemplateMode(tpl) === 'motion'
+                  ? ' · Motion'
+                  : isIllustrated
+                    ? ' · Art'
+                    : ' · Print'}
             </span>
             <div className="flex items-center gap-1 shrink-0">
               <span
@@ -1036,11 +1112,12 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => {
                       setCategoryFilter('all');
+                      setRenderModeFilter('all');
                       setTemplateQuery('');
                       setWorkspaceView('templates');
                       window.scrollTo({top: 0, behavior: 'smooth'});
@@ -1049,6 +1126,20 @@ export default function App() {
                   >
                     <LayoutGrid className="h-4 w-4 text-amber-700" />
                     <span>{t.actions.browseAllTemplates} ({POSTER_TEMPLATES.length})</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCategoryFilter('all');
+                      setRenderModeFilter('3d');
+                      setTemplateQuery('');
+                      setWorkspaceView('templates');
+                      window.scrollTo({top: 0, behavior: 'smooth'});
+                    }}
+                    className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-stone-900 hover:bg-amber-100 whitespace-nowrap cursor-pointer transition-colors"
+                  >
+                    <Sparkles className="h-4 w-4 text-amber-700" />
+                    <span>{t.actions.filter3dStyle}</span>
                   </button>
                   <button
                     type="button"
@@ -1154,24 +1245,50 @@ export default function App() {
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-stone-200/80 bg-white p-1.5 w-full shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
-              {(['all', ...PURPOSE_CARDS.map((p) => p.id)] as const).map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setCategoryFilter(cat)}
-                  className={`rounded-xl px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-                    categoryFilter === cat
-                      ? 'bg-stone-950 text-white shadow-sm'
-                      : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
-                  }`}
-                >
-                  {t.categories[cat]}
-                </button>
-              ))}
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+              <div className="flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-stone-200/80 bg-white p-1.5 w-full shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+                {(['all', ...PURPOSE_CARDS.map((p) => p.id)] as const).map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setCategoryFilter(cat)}
+                    className={`rounded-xl px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                      categoryFilter === cat
+                        ? 'bg-stone-950 text-white shadow-sm'
+                        : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
+                    }`}
+                  >
+                    {t.categories[cat]}
+                  </button>
+                ))}
+              </div>
+
+              <div className="inline-flex items-center gap-1 rounded-2xl border border-stone-200/80 bg-white p-1.5 shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.02)] overflow-x-auto">
+                {(
+                  [
+                    {id: 'all', label: t.actions.filterAllStyles},
+                    {id: 'motion', label: t.actions.filterMotionStyle},
+                    {id: '3d', label: t.actions.filter3dStyle},
+                    {id: 'static', label: t.actions.filterStaticStyle},
+                  ] as Array<{id: TemplateRenderMode; label: string}>
+                ).map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => setRenderModeFilter(m.id)}
+                    className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                      renderModeFilter === m.id
+                        ? 'bg-amber-500 text-stone-950 shadow-sm'
+                        : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
+                    }`}
+                  >
+                    {m.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {filteredTemplates.map((tpl) => renderVisualTemplateCard(tpl, false))}
             </div>
           </section>
@@ -1261,17 +1378,40 @@ export default function App() {
                         </button>
                       ))}
                     </div>
-                    <button
-                      type="button"
-                      aria-label="Close template switcher"
-                      onClick={() => setEditorTemplateSwitcherOpen(false)}
-                      className="rounded-lg p-1 text-stone-500 hover:bg-stone-100 cursor-pointer"
-                    >
-                      <X className="h-4 w-4" />
-                    </button>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {(
+                        [
+                          {id: 'all', label: t.actions.filterAllStyles},
+                          {id: 'motion', label: t.actions.filterMotionStyle},
+                          {id: '3d', label: t.actions.filter3dStyle},
+                          {id: 'static', label: t.actions.filterStaticStyle},
+                        ] as Array<{id: TemplateRenderMode; label: string}>
+                      ).map((m) => (
+                        <button
+                          key={m.id}
+                          type="button"
+                          onClick={() => setRenderModeFilter(m.id)}
+                          className={`rounded-lg px-2 py-1 text-[11px] font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                            renderModeFilter === m.id
+                              ? 'bg-amber-400 text-stone-950'
+                              : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                          }`}
+                        >
+                          {m.label}
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        aria-label="Close template switcher"
+                        onClick={() => setEditorTemplateSwitcherOpen(false)}
+                        className="rounded-lg p-1 text-stone-500 hover:bg-stone-100 cursor-pointer"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    </div>
                   </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-2.5 max-h-[340px] overflow-y-auto pr-1">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 max-h-[340px] overflow-y-auto pr-1">
                     {filteredTemplates.map((tpl) => renderVisualTemplateCard(tpl, true))}
                   </div>
                 </div>
@@ -1463,6 +1603,15 @@ export default function App() {
             <div
               ref={stageContainerRef}
               onMouseMove={bumpStageControls}
+              onDoubleClick={(e) => {
+                if (!isStageFullscreen) return;
+                if ((e.target as HTMLElement)?.closest('button, select, input, a')) return;
+                if (stageControlsVisible || stageThemeDrawerOpen) {
+                  enableStageCleanDisplay();
+                } else {
+                  openStageControlsExplicitly();
+                }
+              }}
               onTouchStart={isStageFullscreen && !stageCleanLock ? bumpStageControls : undefined}
               className={
                 isStageFullscreen
@@ -1483,7 +1632,7 @@ export default function App() {
               {isStageFullscreen && (
                 <>
                   {!stageControlsVisible && !stageThemeDrawerOpen && (
-                    <div className="absolute top-3 right-3 z-50 flex items-center gap-1.5 opacity-20 hover:opacity-95 focus-within:opacity-95 transition-opacity duration-200">
+                    <div className="absolute top-3 right-3 z-50 flex items-center gap-1.5 opacity-0 hover:opacity-95 focus-within:opacity-95 transition-opacity duration-200 p-1">
                       <button
                         type="button"
                         onClick={openStageControlsExplicitly}

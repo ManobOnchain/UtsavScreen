@@ -142,12 +142,8 @@ export function SmartTvDisplay({
     useState<PlaylistTransitionSpeed>(initialTransitionSpeed);
   const [autoMatchDisplay, setAutoMatchDisplay] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [cleanDisplayLock, setCleanDisplayLock] = useState(
-    () => initialPlaylistRunning && initialPlaylist.filter((s) => s.enabled).length > 1,
-  );
-  const [controlsVisible, setControlsVisible] = useState(
-    () => !(initialPlaylistRunning && initialPlaylist.filter((s) => s.enabled).length > 1),
-  );
+  const [cleanDisplayLock, setCleanDisplayLock] = useState(true);
+  const [controlsVisible, setControlsVisible] = useState(false);
   const [themeDrawerOpen, setThemeDrawerOpen] = useState(false);
   const [matchDesignAndFont, setMatchDesignAndFont] = useState(true);
 
@@ -423,6 +419,14 @@ export function SmartTvDisplay({
     <div
       ref={containerRef}
       onMouseMove={bumpControls}
+      onDoubleClick={(e) => {
+        if ((e.target as HTMLElement)?.closest('button, select, input, a')) return;
+        if (controlsVisible || themeDrawerOpen) {
+          enableCleanDisplay();
+        } else {
+          openControlsExplicitly();
+        }
+      }}
       onTouchStart={!cleanDisplayLock ? bumpControls : undefined}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black overflow-hidden"
       style={{perspective: '1400px'}}
@@ -472,9 +476,9 @@ export function SmartTvDisplay({
         </div>
       )}
 
-      {/* Subtle unobtrusive corner trigger when controls are hidden in Clean Display mode */}
+      {/* Invisible top-right corner hotspot in Pure Clean Fullscreen (reveals on hover/focus or double-click/H) */}
       {!controlsVisible && !themeDrawerOpen && (
-        <div className="absolute top-3 right-3 z-40 flex items-center gap-1.5 opacity-20 hover:opacity-95 focus-within:opacity-95 transition-opacity duration-200">
+        <div className="absolute top-3 right-3 z-40 flex items-center gap-1.5 opacity-0 hover:opacity-95 focus-within:opacity-95 transition-opacity duration-200 p-1">
           <button
             type="button"
             onClick={openControlsExplicitly}

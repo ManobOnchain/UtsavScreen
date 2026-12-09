@@ -881,12 +881,17 @@ export function StudioSidebar({
               </div>
             </div>
 
-            {/* 15 Distinct Full-Poster Design Architectures with Live Miniature Animated Previews */}
+            {/* 20 Distinct Full-Poster Design Architectures with Live Miniature Animated Previews */}
             <div>
-              <label className="block text-xs font-semibold text-stone-800 mb-2">
-                {t.fields.designStyle}
-              </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div className="flex items-center justify-between mb-2">
+                <label className="block text-xs font-semibold text-stone-800">
+                  {t.fields.designStyle}
+                </label>
+                <span className="font-mono-tabular text-[10px] font-medium text-stone-400">
+                  {DESIGN_STYLES.length} styles
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[340px] overflow-y-auto pr-1">
                 {DESIGN_STYLES.map((ds) => {
                   const activeDesign: DesignStyleId =
                     config.designStyle ||
@@ -1006,6 +1011,69 @@ export function StudioSidebar({
                             />
                           </>
                         )}
+                        {ds.id === 'perspective_3d_stage' && (
+                          <>
+                            <span
+                              className="pointer-events-none absolute inset-x-1 bottom-0.5 h-3 opacity-40"
+                              style={{
+                                backgroundImage: `linear-gradient(to top, ${thumbAccent}, transparent)`,
+                              }}
+                            />
+                            <span
+                              className="relative z-10 mx-auto h-7 w-[78%] rounded-lg border anim-3d-float flex items-center justify-between px-1.5"
+                              style={{
+                                backgroundColor: thumbSurface,
+                                borderColor: thumbAccent,
+                                boxShadow: `0 6px 12px -4px ${thumbAccent}66`,
+                              }}
+                            >
+                              <span className="h-1.5 w-8 rounded-full" style={{backgroundColor: thumbAccent}} />
+                              <span className="h-3.5 w-3.5 rounded-sm bg-white/25" />
+                            </span>
+                          </>
+                        )}
+                        {ds.id === 'isometric_layered_cards' && (
+                          <>
+                            <span
+                              className="pointer-events-none absolute left-3 top-2 h-7 w-16 rounded-md border opacity-45"
+                              style={{borderColor: thumbAccent, transform: 'rotate(-6deg)'}}
+                            />
+                            <span
+                              className="relative z-10 mx-auto h-7 w-16 rounded-md border flex items-center px-1.5"
+                              style={{backgroundColor: thumbSurface, borderColor: thumbAccent}}
+                            >
+                              <span className="h-1.5 w-7 rounded-full" style={{backgroundColor: thumbAccent}} />
+                            </span>
+                          </>
+                        )}
+                        {ds.id === 'kinetic_typography_poster' && (
+                          <>
+                            <span className="pointer-events-none absolute inset-x-2 top-2 h-px opacity-55" style={{backgroundColor: thumbAccent}} />
+                            <span className="relative z-10 text-[9px] font-black tracking-tighter" style={{color: thumbAccent}}>
+                              TYPE · 26
+                            </span>
+                            <span className="relative z-10 h-1.5 w-8 rounded-full bg-white/50" />
+                          </>
+                        )}
+                        {ds.id === 'minimal_gallery_museum' && (
+                          <span
+                            className="mx-auto h-7 w-[74%] border flex flex-col items-center justify-center gap-1"
+                            style={{borderColor: 'rgba(255,255,255,0.4)'}}
+                          >
+                            <span className="h-1 w-7 rounded-full" style={{backgroundColor: thumbAccent}} />
+                            <span className="h-1 w-4 rounded-full bg-white/35" />
+                          </span>
+                        )}
+                        {ds.id === 'billboard_split_screen' && (
+                          <>
+                            <span
+                              className="pointer-events-none absolute inset-y-0 right-0 w-[44%] opacity-85"
+                              style={{backgroundColor: thumbAccent}}
+                            />
+                            <span className="relative z-10 h-1.5 w-9 rounded-full" style={{backgroundColor: thumbAccent}} />
+                            <span className="relative z-10 h-4 w-4 rounded-sm bg-black/30" />
+                          </>
+                        )}
                         {ds.id === 'editorial_split' && (
                           <>
                             <span className="space-y-1">
@@ -1118,10 +1186,15 @@ export function StudioSidebar({
 
             {/* Motion Graphic Animation Mode + Advanced Motion Controls */}
             <div className="border-t border-stone-200 pt-3 space-y-3">
-              <label className="block text-xs font-semibold text-stone-800">
-                {t.fields.motionGraphic}
-              </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div className="flex items-center justify-between">
+                <label className="block text-xs font-semibold text-stone-800">
+                  {t.fields.motionGraphic}
+                </label>
+                <span className="font-mono-tabular text-[10px] font-medium text-stone-400">
+                  {MOTION_GRAPHICS.length} presets
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[340px] overflow-y-auto pr-1">
                 {MOTION_GRAPHICS.map((mg) => {
                   const activeMotion: MotionGraphicId = config.motionPreset || 'none';
                   const isSelected = activeMotion === mg.id;

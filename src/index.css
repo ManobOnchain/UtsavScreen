@@ -674,6 +674,112 @@
   animation-play-state: paused;
 }
 
+@keyframes poster-petal-fall {
+  0% {
+    transform: translate3d(-12px, -20px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(28px, 65px, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes poster-snow-drift {
+  0% {
+    transform: translate3d(-6px, -18px, 0) scale(0.85);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  75% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(14px, 72px, 0) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes poster-wave-slide {
+  0%, 100% {
+    transform: translate3d(-3%, 0, 0);
+  }
+  50% {
+    transform: translate3d(3%, 6px, 0);
+  }
+}
+
+@keyframes poster-eq-pulse {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes poster-3d-float {
+  0%, 100% {
+    transform: perspective(1100px) rotateX(2deg) rotateY(-2.5deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: perspective(1100px) rotateX(-1.5deg) rotateY(2.5deg) translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes poster-laser-sweep {
+  0% {
+    transform: translate3d(0, -10%, 0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(0, 80%, 0);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(0, -10%, 0);
+    opacity: 0.25;
+  }
+}
+
+.anim-petal-fall {
+  animation: poster-petal-fall 6.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.anim-snow-drift {
+  animation: poster-snow-drift 7.2s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.anim-wave-slide {
+  animation: poster-wave-slide 7.5s ease-in-out infinite;
+}
+
+.anim-eq-pulse {
+  animation: poster-eq-pulse 1.3s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+.anim-3d-float {
+  animation: poster-3d-float 6.8s ease-in-out infinite;
+}
+
+.anim-laser-sweep {
+  animation: poster-laser-sweep 5.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .anim-balloon-a,
   .anim-balloon-b,
@@ -711,7 +817,13 @@
   .anim-headline-glow,
   .anim-headline-reveal,
   .anim-aurora-wave,
-  .anim-card-float {
+  .anim-card-float,
+  .anim-petal-fall,
+  .anim-snow-drift,
+  .anim-wave-slide,
+  .anim-eq-pulse,
+  .anim-3d-float,
+  .anim-laser-sweep {
     animation: none !important;
   }
 }

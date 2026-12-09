@@ -123,6 +123,10 @@ export interface Translations {
     cleanDisplayLock: string;
     pauseSlideshow: string;
     resumeSlideshow: string;
+    filterAllStyles: string;
+    filterMotionStyle: string;
+    filter3dStyle: string;
+    filterStaticStyle: string;
   };
   playlist: {
     title: string;
@@ -306,6 +310,10 @@ const EN_DICT: Translations = {
     cleanDisplayLock: 'Clean Screen',
     pauseSlideshow: 'Pause Playlist',
     resumeSlideshow: 'Resume Playlist',
+    filterAllStyles: 'All Styles',
+    filterMotionStyle: 'Motion Graphic',
+    filter3dStyle: '3D Showcase',
+    filterStaticStyle: 'Static Print',
   },
   playlist: {
     title: 'Digital Signage & Banner Playlist',
@@ -463,6 +471,10 @@ const BN_DICT: Translations = {
     cleanDisplayLock: 'ক্লিন ডিসপ্লে',
     pauseSlideshow: 'বিরতি',
     resumeSlideshow: 'চালু করুন',
+    filterAllStyles: 'সব ধরন',
+    filterMotionStyle: 'মোশন গ্রাফিক',
+    filter3dStyle: 'থ্রিডি (3D)',
+    filterStaticStyle: 'স্ট্যাটিক প্রিন্ট',
   },
   playlist: {
     title: 'ডিজিটাল সাইনেজ ও ব্যানার প্লেলিস্ট',

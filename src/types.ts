@@ -119,7 +119,27 @@ export type MotionGraphicId =
   | 'promo_pulse'
   | 'shop_flash_sale'
   | 'ad_billboard'
-  | 'board_ticker';
+  | 'board_ticker'
+  | 'cyber_laser_grid'
+  | 'gold_dust_luxury'
+  | 'rose_petal_romance'
+  | 'holo_3d_rings'
+  | 'stadium_spotlights'
+  | 'festive_lantern_glow'
+  | 'confetti_carnival_stream'
+  | 'glitch_neon_pulse'
+  | 'luxury_curtain_reveal'
+  | 'minimal_swiss_kinetic'
+  | 'sunset_horizon_wave'
+  | 'emerald_nature_leaves'
+  | 'cosmic_starfield_3d'
+  | 'medical_pulse_clean'
+  | 'real_estate_prism'
+  | 'winter_frost_snow'
+  | 'countdown_live_radar'
+  | 'ribbon_award_crest';
+
+export type TemplateRenderMode = 'all' | 'motion' | '3d' | 'static';
 
 export type MotionSpeed = 'slow' | 'normal' | 'fast';
 export type MotionIntensity = 'subtle' | 'medium' | 'vivid';
@@ -144,7 +164,12 @@ export type DesignStyleId =
   | 'dynamic_billboard_pro'
   | 'luxury_kinetic_card'
   | 'prism_spectrum_motion'
-  | 'cinema_curtain_gala';
+  | 'cinema_curtain_gala'
+  | 'perspective_3d_stage'
+  | 'isometric_layered_cards'
+  | 'kinetic_typography_poster'
+  | 'minimal_gallery_museum'
+  | 'billboard_split_screen';
 
 export type ThemeId =
   | 'vintage_gold_gala'
